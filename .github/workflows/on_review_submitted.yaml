@@ -1,0 +1,18 @@
+name: On Review Submitted
+
+# When a member of the mlops team approves a pull request, re-request
+# a review from the team (submitting a review consumes the team's request).
+
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  request-mlops-review:
+    name: Re-request MLOps review
+    uses: canonical/charmed-kubeflow-workflows/.github/workflows/on-review-request-mlops.yaml@main
+    secrets: inherit
